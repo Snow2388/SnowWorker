@@ -1,0 +1,10 @@
+{
+  "name": "cloudflare-pages-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx serve . -s",
+    "deploy": "wrangler pages publish . --project-name your-pages-project"
+  },
+  "devDependencies": {}
+}
