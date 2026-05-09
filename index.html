@@ -31,6 +31,7 @@
       <h2>直接跳转到 CFnew</h2>
       <p>如果你已经部署了 CFnew Worker，可以直接前往：</p>
       <a class="btn" href="https://snowqqqqz.top/" target="_blank" rel="noopener">打开 CFnew Worker</a>
+      <button id="openWorkerScript" class="btn" style="margin-left:.5rem">访问 worker.js</button>
     </section>
 
     <section class="card">
@@ -48,6 +49,12 @@
       const now = new Date();
       document.getElementById('timeOut').textContent = now.toLocaleString();
     });
+    const workerBtn = document.getElementById('openWorkerScript');
+    if (workerBtn) {
+      workerBtn.addEventListener('click', () => {
+        window.open('cfnew/worker.js', '_blank');
+      });
+    }
   </script>
 </body>
 </html>
