@@ -1,0 +1,11 @@
+name = "snowworker"
+compatibility_date = "2026-05-09"
+
+# For Cloudflare Pages + Functions
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "snowworker-guestbook"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+

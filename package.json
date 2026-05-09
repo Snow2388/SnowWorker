@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "shares": "node ./scripts/fetch-shares.mjs",
+    "build": "npm run shares",
+    "dev:pages": "wrangler pages dev .",
     "start": "npx serve . -s",
     "deploy": "wrangler pages publish . --project-name your-pages-project"
   },

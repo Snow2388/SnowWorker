@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>文章｜Arc Blog</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="文章列表：开发、产品与写作。">
+  <meta name="color-scheme" content="dark light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-orb bg-orb--a" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--b" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--c" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#content">跳到主要内容</a>
+
+  <header class="topbar" data-elevate>
+    <div class="container topbar__inner">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand__mark" aria-hidden="true">A</span>
+        <span class="brand__text">Arc Blog</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a class="nav__link" href="index.html">主页</a>
+        <a class="nav__link is-active" href="posts.html">文章</a>
+        <a class="nav__link" href="projects.html">项目</a>
+        <a class="nav__link" href="about.html">关于</a>
+        <a class="nav__link" href="contact.html">联系</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题">
+          <span class="ms" aria-hidden="true">dark_mode</span>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" title="菜单">
+          <span class="ms" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+    <section class="hero reveal">
+      <div class="hero__badge">
+        <span class="ms" aria-hidden="true">article</span>
+        <span>文章</span>
+      </div>
+      <h1 class="hero__title">把过程写下来，未来会感谢现在。</h1>
+      <p class="hero__desc">这里先提供一个可用的文章列表页模板，后续你可以把数据接成真实的文章详情页。</p>
+      <div class="hero__meta">
+        <div class="pill"><span class="ms" aria-hidden="true">sell</span><span>标签：开发 / 思考 / 设计</span></div>
+        <div class="pill"><span class="ms" aria-hidden="true">sort</span><span>排序：最新优先</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__head reveal">
+        <h2 class="section__title">最新</h2>
+        <p class="section__sub">占位文章 4 篇，结构和样式都已经就位。</p>
+        <a class="link" href="contact.html">
+          订阅更新（占位）
+          <span class="ms" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid--2">
+        <a id="post-1" class="post-card reveal" href="#">
+          <div class="post-card__top">
+            <span class="tag">开发</span>
+            <span class="post-card__date">2026-05-09</span>
+          </div>
+          <h3 class="post-card__title">如何搭一个“够用又好看”的静态博客</h3>
+          <p class="post-card__desc">信息架构、排版节奏、动效边界，以及保持长期维护的策略。</p>
+          <div class="post-card__more">
+            <span>阅读（待补详情页）</span>
+            <span class="ms" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+
+        <a id="post-2" class="post-card reveal" style="transition-delay:80ms" href="#">
+          <div class="post-card__top">
+            <span class="tag tag--alt">思考</span>
+            <span class="post-card__date">2026-05-01</span>
+          </div>
+          <h3 class="post-card__title">把复杂问题讲清楚：写作的最小方法论</h3>
+          <p class="post-card__desc">结论先行、论据分层、行动导向，让你的文章更“可用”。</p>
+          <div class="post-card__more">
+            <span>阅读（待补详情页）</span>
+            <span class="ms" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+
+        <a class="post-card reveal" href="#">
+          <div class="post-card__top">
+            <span class="tag">开发</span>
+            <span class="post-card__date">2026-04-22</span>
+          </div>
+          <h3 class="post-card__title">从 0 到 1：一套干净的前端样式体系</h3>
+          <p class="post-card__desc">变量、组件、间距、排版——让 UI 一致性变成默认结果。</p>
+          <div class="post-card__more">
+            <span>阅读（待补详情页）</span>
+            <span class="ms" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+
+        <a class="post-card reveal" style="transition-delay:80ms" href="#">
+          <div class="post-card__top">
+            <span class="tag tag--alt">设计</span>
+            <span class="post-card__date">2026-04-10</span>
+          </div>
+          <h3 class="post-card__title">动效不是炫技：如何让交互更“有感觉”</h3>
+          <p class="post-card__desc">用少量、可预测、可中断的动画，提升反馈而不是打断阅读。</p>
+          <div class="post-card__more">
+            <span>阅读（待补详情页）</span>
+            <span class="ms" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--cta reveal">
+      <div class="cta">
+        <div class="cta__text">
+          <h2 class="cta__title">下一步：文章详情页</h2>
+          <p class="cta__desc">我可以继续帮你加：文章详情页模板、目录（TOC）、代码块样式与复制按钮。</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="projects.html">
+            <span class="ms" aria-hidden="true">construction</span>
+            先看项目
+          </a>
+          <a class="btn btn--ghost" href="index.html">
+            <span class="ms" aria-hidden="true">home</span>
+            回到主页
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <div class="footer__brand">
+          <span class="brand__mark" aria-hidden="true">A</span>
+          <span>Arc Blog</span>
+        </div>
+        <p class="footer__note">简约渐变风格个人博客 · 静态部署友好</p>
+      </div>
+      <div class="footer__right">
+        <a class="footer__link" href="index.html">主页</a>
+        <a class="footer__link" href="about.html">关于</a>
+        <a class="footer__link" href="contact.html">联系</a>
+      </div>
+    </div>
+    <div class="footer__bottom">© <span data-year>2026</span> Arc. Built for Cloudflare Pages.</div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
