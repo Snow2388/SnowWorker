@@ -30,18 +30,14 @@ const hashIp = async (ip) => {
 };
 
 const ensureSchema = async (db) => {
-  // Use multiple exec calls to avoid multi-statement edge cases.
-  await db.exec(
-    `CREATE TABLE IF NOT EXISTS guestbook_messages (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT,
-      message TEXT NOT NULL,
-      created_at TEXT NOT NULL,
-      ip_hash TEXT
-    );`
-  );
-  await db.exec(`CREATE INDEX IF NOT EXISTS idx_guestbook_created_at ON guestbook_messages(created_at);`);
-  await db.exec(`CREATE INDEX IF NOT EXISTS idx_guestbook_ip_hash_created_at ON guestbook_messages(ip_hash, created_at);`);
+  // Keep SQL single-line to avoid D1 exec parsing issues.
+  await db
+    .prepare(
+      'CREATE TABLE IF NOT EXISTS guestbook_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, message TEXT NOT NULL, created_at TEXT NOT NULL, ip_hash TEXT)'
+    )
+    .run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_guestbook_created_at ON guestbook_messages(created_at)').run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS idx_guestbook_ip_hash_created_at ON guestbook_messages(ip_hash, created_at)').run();
 };
 
 export async function onRequestGet({ env }) {
