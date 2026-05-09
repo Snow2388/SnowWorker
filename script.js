@@ -361,7 +361,19 @@
     if (!gbList) return;
     try {
       const res = await fetch('/api/guestbook', { cache: 'no-store' });
-      const data = await res.json();
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const text = await res.text();
+      if (!ct.includes('application/json')) {
+        throw new Error(
+          `接口返回了非 JSON（${res.status} ${res.statusText}）。这通常表示 Functions 未生效，或本地使用静态服务器预览导致 /api 路由回退。`
+        );
+      }
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error('接口返回 JSON 解析失败（可能被 HTML 错误页替换）。');
+      }
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'load failed');
       renderGb(data.items);
     } catch (e) {
@@ -410,7 +422,17 @@
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        const data = await res.json();
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        const text = await res.text();
+        if (!ct.includes('application/json')) {
+          throw new Error(`接口返回了非 JSON（${res.status} ${res.statusText}），提交未生效。`);
+        }
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          throw new Error('接口返回 JSON 解析失败（可能被 HTML 错误页替换）。');
+        }
         if (!res.ok || !data?.ok) throw new Error(data?.error || 'submit failed');
         showToast('留言成功，感谢支持');
         gbForm.reset();
