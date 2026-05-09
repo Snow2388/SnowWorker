@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CFnew 子页面（嵌入终端）</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>html,body,iframe{height:100%;margin:0}iframe{width:100%;border:0}</style>
+</head>
+<body>
+  <main style="height:100%;display:flex;flex-direction:column">
+    <header style="padding:1rem;background:rgba(0,0,0,0.15);color:#cfeaf3">
+      <h1 style="margin:0">CFnew 终端（子页面）</h1>
+      <p style="margin:.25rem 0 0">请在下方输入已部署的 CFnew 地址，或直接在地址栏后追加 ?url=YOUR_WORKER_URL</p>
+    </header>
+
+    <div style="padding:0.75rem;background:#071126;display:flex;gap:.5rem;align-items:center">
+      <input id="urlInput" placeholder="https://your-worker.workers.dev/your-uuid" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)" />
+      <button id="loadBtn" class="btn">加载</button>
+      <a id="openNew" class="btn" style="background:#0ea5a4;color:#002022;text-decoration:none" target="_blank">在新窗口打开</a>
+    </div>
+
+    <div style="flex:1;"> 
+      <iframe id="cfFrame" src="about:blank" title="CFnew 终端"></iframe>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const urlParam = params.get('url');
+    const input = document.getElementById('urlInput');
+    const frame = document.getElementById('cfFrame');
+    const openNew = document.getElementById('openNew');
+    if (urlParam) { input.value = urlParam; frame.src = urlParam; openNew.href = urlParam; }
+    document.getElementById('loadBtn').addEventListener('click', () => {
+      const u = input.value.trim();
+      if (!u) return alert('请输入已部署的 CFnew 地址');
+      frame.src = u; openNew.href = u;
+    });
+  </script>
+</body>
+</html>
