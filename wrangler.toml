@@ -1,4 +1,4 @@
-name = "snowworker"
+name = "snow-worker"
 compatibility_date = "2026-05-09"
 
 # For Cloudflare Pages + Functions
