@@ -1,0 +1,10 @@
+content:
+  - name: share-links
+    type: file
+    path: share-links.json
+    list: true
+    fields:
+      - name: url
+        type: string
+      - name: source
+        type: string
