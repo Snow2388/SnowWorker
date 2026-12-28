@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>项目｜Snow</title>
+  <meta name="description" content="个人项目与实验">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    // Apply the saved theme before the first paint and navigation snapshot.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8e18264f37">
+  <script src="script.js?v=0c262566ab" defer></script>
+</head>
+<body class="projects" id="top">
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="Snow 首页">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M27 5H14Q8 5 5 12H18Q24 12 27 5ZM5 27H18Q24 27 27 20H14Q8 20 5 27ZM10 12l12 8"/>
+      </svg>Snow
+    </a>
+    <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="posts.html">文章</a>
+        <a href="projects.html" aria-current="page">项目<i aria-hidden="true"></i></a>
+        <a href="about.html">关于</a>
+        <a href="contact.html">联系</a>
+    </nav>
+    <button data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题">
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+    </button>
+  </header>
+  <main id="content">
+    <div class="hero">
+      <div><h1>项目</h1><p>个人项目与实验</p></div>
+      <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 141l69-130" style="--i:0"/>
+        <path d="M24 141l69-130" style="--i:1"/>
+        <path d="M43 141l69-130" style="--i:2"/>
+        <path d="M62 141l69-130" style="--i:3"/>
+        <path d="M81 141l69-130" style="--i:4"/>
+        <path d="M100 141l69-130" style="--i:5"/>
+        <path d="M119 141l69-130" style="--i:6"/>
+        <path d="M138 141l69-130" style="--i:7"/>
+        <path d="M157 141l69-130" style="--i:8"/>
+        <path d="M176 141l69-130" style="--i:9"/>
+      </svg>
+    </div>
+    <section>
+      <div class="label"><h2>本站</h2></div>
+      <div class="entries">
+        <a class="entry" href="https://github.com/Snow2388/SnowWorker"><span>GitHub</span><b>SnowWorker</b></a>
+      </div>
+    </section>
+    <section>
+      <div class="label"><h2>示例项目</h2></div>
+      <div class="entries examples">
+        <article><h3>Project Aurora</h3><p>一个强调速度与可读性的静态博客模板。</p></article>
+        <article><h3>Metrics Lite</h3><p>轻量可观测性面板：从日志到指标，重点是“用起来不累”。</p></article>
+        <article><h3>UI Polish Kit</h3><p>一套“微交互”组件：按钮、卡片、骨架屏与过渡曲线。</p></article>
+        <article><h3>Dev Snippets</h3><p>常用脚本与片段合集：更快地开始，更少地重复。</p></article>
+        <article><h3>Gradient Lab</h3><p>渐变与配色实验：少而精的色彩体系，避免“彩虹乱飞”。</p></article>
+        <article><h3>Secure Notes</h3><p>端侧加密的笔记 Demo：默认安全，默认可迁移。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span data-year>2026</span> Snow</span><a href="#top">回到顶部 ↑</a><a href="https://github.com/Snow2388">GitHub ↗</a></footer>
+</body>
+</html>

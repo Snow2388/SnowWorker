@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Snow｜个人博客</title>
+  <meta name="description" content="开发笔记与个人项目">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    // Apply the saved theme before the first paint and navigation snapshot.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8e18264f37">
+  <script src="script.js?v=0c262566ab" defer></script>
+</head>
+<body class="index" id="top">
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="Snow 首页">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M27 5H14Q8 5 5 12H18Q24 12 27 5ZM5 27H18Q24 27 27 20H14Q8 20 5 27ZM10 12l12 8"/>
+      </svg>Snow
+    </a>
+    <nav aria-label="主导航">
+        <a href="index.html" aria-current="page">首页<i aria-hidden="true"></i></a>
+        <a href="posts.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="about.html">关于</a>
+        <a href="contact.html">联系</a>
+    </nav>
+    <button data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题">
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+    </button>
+  </header>
+  <main id="content">
+    <div class="hero">
+      <div><h1 class="wordmark">Snow.</h1><p>开发笔记与个人项目</p></div>
+      <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 141l69-130" style="--i:0"/>
+        <path d="M24 141l69-130" style="--i:1"/>
+        <path d="M43 141l69-130" style="--i:2"/>
+        <path d="M62 141l69-130" style="--i:3"/>
+        <path d="M81 141l69-130" style="--i:4"/>
+        <path d="M100 141l69-130" style="--i:5"/>
+        <path d="M119 141l69-130" style="--i:6"/>
+        <path d="M138 141l69-130" style="--i:7"/>
+        <path d="M157 141l69-130" style="--i:8"/>
+        <path d="M176 141l69-130" style="--i:9"/>
+      </svg>
+    </div>
+    <section>
+      <div class="label"><h2>最近文章</h2><small>2026</small></div>
+      <div class="entries">
+        <a class="entry" href="posts.html#post-1"><span>05.09</span><b>如何搭一个“够用又好看”的静态博客</b></a>
+        <a class="entry" href="posts.html#post-2"><span>05.01</span><b>把复杂问题讲清楚：写作的最小方法论</b></a>
+        <a class="entry" href="posts.html#post-3"><span>04.22</span><b>从 0 到 1：一套干净的前端样式体系</b></a>
+        <a class="entry" href="posts.html#post-4"><span>04.10</span><b>动效不是炫技：如何让交互更“有感觉”</b></a>
+      </div>
+    </section>
+    <section id="shares">
+      <div class="label"><h2>分享收藏</h2><small>外部链接</small></div>
+      <div class="entries">
+        <div data-share-grid>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/1927489591159521310"><span>知乎专栏</span><b>收藏文章 1</b></a>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/661479451"><span>知乎专栏</span><b>收藏文章 2</b></a>
+        <a class="entry" href="https://mp.weixin.qq.com/s/CSCDxuJgbBHTfYnprBZsWA?from=singlemessage&amp;scene=1&amp;subscene=10000&amp;sessionid=1778300679&amp;clicktime=1778313895&amp;enterid=1778313895&amp;ascene=1&amp;fasttmpl_type=0&amp;fasttmpl_fullversion=8249144-zh_CN-zip&amp;fasttmpl_flag=0&amp;realreporttime=1778313895458"><span>公众号</span><b>收藏文章 3</b></a>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/2434328724"><span>知乎专栏</span><b>收藏文章 4</b></a>
+        <a class="entry" href="https://blog.csdn.net/qq_39715000/article/details/119009507"><span>CSDN</span><b>收藏文章 5</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span data-year>2026</span> Snow</span><a href="#top">回到顶部 ↑</a><a href="https://github.com/Snow2388">GitHub ↗</a></footer>
+</body>
+</html>

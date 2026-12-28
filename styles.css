@@ -1,0 +1,219 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #191a1c;
+  --muted: #64676d;
+  --rule: #d6d9de;
+  --soft: #f5f6f7;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161718;
+  --ink: #f1f1f1;
+  --muted: #b3b5bb;
+  --rule: #424346;
+  --soft: #212224;
+}
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  width: min(88%, 1024px);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  overflow-wrap: anywhere;
+}
+h1,h2,h3,p { margin: 0 }
+a,button { color: inherit; text-decoration: none }
+button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+button:disabled { opacity: .55; cursor: wait }
+.skip { position: absolute; top: -100px }
+.skip:focus { top: 0; background: var(--paper) }
+header,nav,.brand,.hero,footer,.entry,.modal__head,.choice,.gb-item__top,.guestbook__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { height: 76px; gap: 26px; border-bottom: 1px solid }
+.brand { gap: 10px; font: 700 25px Arial,sans-serif; letter-spacing: -1.4px }
+nav { gap: 32px; margin-left: auto; font-size: 14px }
+nav a { position: relative; padding: 10px 0 }
+nav a::after,nav i {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 2px;
+  background: currentColor;
+}
+nav a::after { transform: scaleX(0); transform-origin: left }
+nav [aria-current]::after { display: none }
+[data-theme-toggle] { padding: 9px; margin-right: -9px; display: flex }
+[data-theme="dark"] [data-theme-toggle] { transform: rotate(180deg) }
+.hero { padding: 32px 0; gap: 16px }
+.hero svg { width: 27%; height: 86px; padding-left: 5%; border-left: 1px solid var(--rule); flex: none }
+h1 { font-size: 42px; line-height: 1.2; letter-spacing: -2px }
+.wordmark { font: 700 70px/1 Arial,sans-serif; letter-spacing: -5px }
+.hero p { margin-top: 9px }
+.index .hero { padding: 42px 0 }
+.index .hero svg { height: 108px }
+p,small,time,.entry span,footer,.guestbook__hint,.gb-item__time,.choice__meta { color: var(--muted) }
+small,time,.entry span,footer,.guestbook__hint,.gb-item__time,.choice__meta { font-size: 14px }
+time,.entry span { font-family: Consolas, monospace }
+
+/* The section label shares a vertical rule with its list. */
+section { display: grid; grid-template-columns: 21% 1fr; border-top: 1px solid }
+.label { padding: 16px 22px 16px 0; border-right: 1px solid var(--rule); position: relative }
+.label::before,.label::after {
+  content: "+";
+  font: 20px/16px Arial,sans-serif;
+  position: absolute;
+  top: -9px;
+  right: -6px;
+}
+.label::after { top: auto; bottom: -8px }
+section:not(:last-child) .label::after { display: none }
+h2 { font-size: 19px; letter-spacing: -.6px }
+.label small { display: block; margin-top: 6px }
+.entries { padding-left: 30px; min-width: 0 }
+.entry,article,.gb-item,.guestbook__empty,form { padding: 19px 0 }
+.entry + .entry,article + article,.gb-item + .gb-item { border-top: 1px solid var(--rule) }
+.entry { gap: 16px; padding: 17px 0 }
+.entry span { width: 72px; flex: none }
+.entry b,h3 { font-size: 17px; font-weight: 500 }
+.entry b { flex: 1; text-wrap: balance }
+.entries > article + .entry { border-top: 1px solid var(--rule) }
+.entry::after { content: "→"; font: 22px Arial,sans-serif }
+#shares .entry::after { content: "↗"; font-size: 18px }
+.email,footer a:hover,small button:hover { text-decoration: underline; text-underline-offset: 4px }
+article p { margin-top: 5px; font-size: 15px; line-height: 1.8 }
+article time { float: right; line-height: 27px; margin-left: 16px }
+
+.email { margin-top: 8px }
+.field__label { display: flex; justify-content: space-between }
+[data-count] { color: var(--muted); font: 13px/24px Consolas,monospace }
+article:target h3 { text-decoration: underline; text-underline-offset: 5px }
+footer { padding: 26px 0; border-top: 1px solid var(--ink) }
+
+/* Contact and guestbook */
+.hp,.toast { display: none }
+.field { display: block; margin-bottom: 18px }
+.input,.textarea {
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: inherit;
+  resize: vertical;
+}
+.btn,.toast { background: var(--ink); color: var(--paper); padding: 10px 20px }
+.guestbook__actions,.gb-item__top { gap: 10px; flex-wrap: wrap }
+.gb-item__msg { margin-top: 8px; white-space: pre-wrap }
+.gb-item__name { font-weight: bold }
+[data-toast="1"] .toast { display: block; position: fixed; bottom: 24px; left: 50%; translate: -50% 0; z-index: 3; width: max-content; max-width: 94% }
+.overlay { border: 0; padding: 0; color: inherit; background: var(--paper); max-width: 94vw }
+.overlay::backdrop { background: #0005 }
+.modal { width: min(92vw,460px); max-height: 88vh; overflow: auto; background: var(--paper); padding: 26px }
+.modal__head { align-items: flex-start; gap: 14px; margin-bottom: 18px }
+.modal__sub { font-size: 14px; margin-top: 6px }
+.icon-btn { font-size: 24px }
+.choice { width: 100%; padding: 14px 0; border-top: 1px solid var(--rule) }
+.choice:hover { background: var(--soft) }
+
+@media (max-width: 760px) {
+  body { width: 89% }
+  header { height: 64px; gap: 12px }
+  .brand { font-size: 20px; gap: 5px }
+  .brand svg { width: 22px }
+  nav { gap: 13px; font-size: 13px }
+  nav a:first-child { display: none }
+  [data-theme-toggle] { padding: 5px; margin-right: -5px }
+  .hero { padding: 26px 0 }
+  .index .hero { padding: 32px 0 }
+  .hero svg,.index .hero svg { width: 26%; padding-left: 4%; height: auto }
+  h1 { font-size: 36px }
+  .wordmark { font-size: 48px; letter-spacing: -3px }
+  .hero p,article p { font-size: 14px; text-wrap: pretty }
+  article time { display: block; float: none; margin: 0 0 4px; line-height: 1.5 }
+  section { display: block }
+  .label { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 15px 0; border: 0; border-bottom: 1px solid var(--rule) }
+  .label::before,.label::after { display: none }
+  .label small { max-width: 63%; text-align: right }
+  .label small { margin-top: 0 }
+  .entries { padding: 0 }
+  .entry,article { padding: 15px 0; gap: 9px }
+  .entry b,h3 { font-size: 16px }
+  .entry b { text-wrap: pretty }
+  .entry::after { margin-right: 0 }
+  time,.entry span,small,footer { font-size: 12px }
+  .entry span { width: 42px }
+  .contact .entry span { width: 62px }
+  #shares .entry span { width: 56px }
+  .entry::after { font-size: 18px }
+}
+@media (max-width: 370px) {
+  nav,header { gap: 8px }
+  .brand svg { display: none }
+}
+
+/* Keep the navigation anchored while reading. */
+html { scroll-padding-top: 82px; scrollbar-gutter: stable; background: var(--paper) }
+header { position: sticky; top: 0; z-index: 1; background: var(--paper) }
+article { scroll-margin-top: 12px }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+nav a:focus-visible::after { transform: scaleX(1) }
+.entry:active, .choice:active { background: var(--soft) }
+.entry:focus-visible::after { transform: translateX(4px) }
+@media (min-width: 761px) {
+  .entry::after { margin-right: 6px }
+  .examples p { text-wrap: balance }
+}
+.input:focus,.textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 1px var(--ink) }
+[data-guestbook-refresh] span { display: inline-block }
+@media (min-width: 900px) {
+  .examples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 36px }
+  .examples article:nth-child(2) { border-top: 0 }
+  .examples article { padding: 22px 0 }
+  .examples h3 { font-weight: 600 }
+}
+@media (hover: hover) {
+  nav a:hover::after { transform: scaleX(1) }
+  .entry:hover::after { transform: translateX(5px) }
+  #shares .entry:hover::after { transform: translate(3px,-3px) }
+  .entry:hover b { transform: translateX(3px) }
+  .entry:hover span { color: var(--ink) }
+  .btn:hover { opacity: .82 }
+}
+
+/* Keep page snapshots opaque. Only the navigation marker travels between pages. */
+@keyframes settle { from { transform: translateY(4px) } }
+@keyframes enter { from { opacity: 0; transform: translateY(7px) } }
+@keyframes turn { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: no-preference) {
+
+  html { scroll-behavior: smooth; --ease: cubic-bezier(.22,.68,.24,1) }
+  header { view-transition-name: masthead }
+  nav i { view-transition-name: marker }
+  ::view-transition-group(root),::view-transition-group(masthead) { animation: none }
+  ::view-transition-old(root),::view-transition-old(masthead) { animation: none; opacity: 0 }
+  ::view-transition-new(root),::view-transition-new(masthead) { animation: none; mix-blend-mode: normal }
+  ::view-transition-group(marker) { animation-duration: 210ms; animation-timing-function: var(--ease) }
+  .entries { animation: settle 180ms var(--ease) }
+  nav a::after,.entry::after,.entry b,button { transition: transform 200ms var(--ease), opacity 150ms }
+  .entry span { transition: color 180ms }
+  .hero path {
+    transition: transform 300ms var(--ease) calc(var(--i) * 14ms);
+  }
+  @media (hover: hover) {
+    .hero svg:hover path { transform: translateX(calc((var(--i) - 4.5) * -3px)) }
+  }
+  html.switching,.switching body,.switching header,.switching p,.switching footer,.switching .entry {
+    transition: background-color 240ms, color 240ms, border-color 240ms;
+  }
+  [data-theme-toggle] { transition: transform 320ms var(--ease) }
+  .btn:active,.choice:active { transform: scale(.98) }
+  .overlay[open],.toast { animation: enter 180ms var(--ease) }
+
+  [data-guestbook-refresh]:disabled span { animation: turn .7s linear infinite }
+}
