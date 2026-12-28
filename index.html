@@ -3,216 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Arc｜个人博客</title>
-  <link rel="stylesheet" href="styles.css">
-  <meta name="description" content="简约渐变风格的个人博客：文章、项目与关于我。">
-  <meta name="color-scheme" content="dark light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&display=swap" rel="stylesheet">
+  <title>Snow｜个人博客</title>
+  <meta name="description" content="开发笔记与个人项目">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    // Apply the saved theme before the first paint and navigation snapshot.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8e18264f37">
+  <script src="script.js?v=0c262566ab" defer></script>
 </head>
-<body>
-  <div class="bg-orb bg-orb--a" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--b" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--c" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#content">跳到主要内容</a>
-
-  <header class="topbar" data-elevate>
-    <div class="container topbar__inner">
-      <a class="brand" href="index.html" aria-label="返回首页">
-        <span class="brand__mark" aria-hidden="true">S</span>
-        <span class="brand__text">Snow</span>
-      </a>
-
-      <nav class="nav" aria-label="主导航">
-        <a class="nav__link is-active" href="index.html">主页</a>
-        <a class="nav__link" href="posts.html">文章</a>
-        <a class="nav__link" href="projects.html">项目</a>
-        <a class="nav__link" href="about.html">关于</a>
-        <a class="nav__link" href="contact.html">联系</a>
-      </nav>
-
-      <div class="topbar__actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题">
-          <span class="ms" aria-hidden="true">dark_mode</span>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" title="菜单">
-          <span class="ms" aria-hidden="true">menu</span>
-        </button>
-      </div>
-    </div>
+<body class="index" id="top">
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="Snow 首页">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M27 5H14Q8 5 5 12H18Q24 12 27 5ZM5 27H18Q24 27 27 20H14Q8 20 5 27ZM10 12l12 8"/>
+      </svg>Snow
+    </a>
+    <nav aria-label="主导航">
+        <a href="index.html" aria-current="page">首页<i aria-hidden="true"></i></a>
+        <a href="posts.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="about.html">关于</a>
+        <a href="contact.html">联系</a>
+    </nav>
+    <button data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题">
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+    </button>
   </header>
-
-  <main id="content" class="container">
-    <section class="hero reveal">
-      <div class="hero__badge">
-        <span class="ms" aria-hidden="true">auto_awesome</span>
-        <span>简约渐变 · 轻量动效 · Material 风格</span>
-      </div>
-
-      <h1 class="hero__title">
-        记录想法，沉淀作品。
-        <span class="hero__titleAccent">写作与创造</span>
-      </h1>
-
-      <p class="hero__desc">
-        这里是我的个人博客：分享开发笔记、产品思考和一些小项目。保持简单、保持好看、保持可读。
-      </p>
-
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="posts.html">
-          <span class="ms" aria-hidden="true">article</span>
-          浏览文章
-        </a>
-        <a class="btn btn--ghost" href="projects.html">
-          <span class="ms" aria-hidden="true">construction</span>
-          查看项目
-        </a>
-      </div>
-
-      <div class="hero__meta">
-        <div class="pill">
-          <span class="ms" aria-hidden="true">schedule</span>
-          <span>最近更新：<span data-now>—</span></span>
-        </div>
-        <div class="pill">
-          <span class="ms" aria-hidden="true">bolt</span>
-          <span>纯静态 · 可直上 Pages</span>
-        </div>
+  <main id="content">
+    <div class="hero">
+      <div><h1 class="wordmark">Snow.</h1><p>开发笔记与个人项目</p></div>
+      <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 141l69-130" style="--i:0"/>
+        <path d="M24 141l69-130" style="--i:1"/>
+        <path d="M43 141l69-130" style="--i:2"/>
+        <path d="M62 141l69-130" style="--i:3"/>
+        <path d="M81 141l69-130" style="--i:4"/>
+        <path d="M100 141l69-130" style="--i:5"/>
+        <path d="M119 141l69-130" style="--i:6"/>
+        <path d="M138 141l69-130" style="--i:7"/>
+        <path d="M157 141l69-130" style="--i:8"/>
+        <path d="M176 141l69-130" style="--i:9"/>
+      </svg>
+    </div>
+    <section>
+      <div class="label"><h2>最近文章</h2><small>2026</small></div>
+      <div class="entries">
+        <a class="entry" href="posts.html#post-1"><span>05.09</span><b>如何搭一个“够用又好看”的静态博客</b></a>
+        <a class="entry" href="posts.html#post-2"><span>05.01</span><b>把复杂问题讲清楚：写作的最小方法论</b></a>
+        <a class="entry" href="posts.html#post-3"><span>04.22</span><b>从 0 到 1：一套干净的前端样式体系</b></a>
+        <a class="entry" href="posts.html#post-4"><span>04.10</span><b>动效不是炫技：如何让交互更“有感觉”</b></a>
       </div>
     </section>
-
-    <section class="grid grid--3">
-      <article class="card reveal">
-        <div class="card__icon">
-          <span class="ms" aria-hidden="true">brush</span>
-        </div>
-        <h2 class="card__title">简约渐变</h2>
-        <p class="card__desc">背景流动渐变 + 玻璃拟态卡片，干净不花哨。</p>
-      </article>
-
-      <article class="card reveal" style="transition-delay:80ms">
-        <div class="card__icon">
-          <span class="ms" aria-hidden="true">animation</span>
-        </div>
-        <h2 class="card__title">轻量动效</h2>
-        <p class="card__desc">滚动渐入、按钮微交互、视差浮动，默认尊重“减少动态效果”。</p>
-      </article>
-
-      <article class="card reveal" style="transition-delay:160ms">
-        <div class="card__icon">
-          <span class="ms" aria-hidden="true">verified</span>
-        </div>
-        <h2 class="card__title">可维护</h2>
-        <p class="card__desc">不依赖框架，结构清晰，子页面统一组件与样式。</p>
-      </article>
-    </section>
-
-    <section class="section">
-      <div class="section__head reveal">
-        <h2 class="section__title">精选文章</h2>
-        <p class="section__sub">先放占位内容，后续你可以把文章换成真实链接。</p>
-        <a class="link" href="posts.html">
-          查看全部
-          <span class="ms" aria-hidden="true">arrow_forward</span>
-        </a>
-      </div>
-
-      <div class="grid grid--2">
-        <a class="post-card reveal" href="posts.html#post-1">
-          <div class="post-card__top">
-            <span class="tag">开发</span>
-            <span class="post-card__date">2026-05-09</span>
-          </div>
-          <h3 class="post-card__title">如何搭一个“够用又好看”的静态博客</h3>
-          <p class="post-card__desc">从信息架构、排版到动效，尽量用最少代码做出高级感。</p>
-          <div class="post-card__more">
-            <span>阅读</span>
-            <span class="ms" aria-hidden="true">north_east</span>
-          </div>
-        </a>
-
-        <a class="post-card reveal" style="transition-delay:80ms" href="posts.html#post-2">
-          <div class="post-card__top">
-            <span class="tag tag--alt">思考</span>
-            <span class="post-card__date">2026-05-01</span>
-          </div>
-          <h3 class="post-card__title">把复杂问题讲清楚：写作的最小方法论</h3>
-          <p class="post-card__desc">不追求辞藻，追求结构：结论先行、证据跟上、行动落地。</p>
-          <div class="post-card__more">
-            <span>阅读</span>
-            <span class="ms" aria-hidden="true">north_east</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section__head reveal">
-        <h2 class="section__title">分享文章</h2>
-        <p class="section__sub">我最近收藏/推荐的一些文章链接。</p>
-        <a class="link" href="posts.html">
-          回到文章页
-          <span class="ms" aria-hidden="true">arrow_forward</span>
-        </a>
-      </div>
-
-      <div class="grid grid--2" data-share-grid></div>
-
-      <noscript>
-        <div class="card" style="margin-top:1rem">
-          <h3 class="card__title">分享链接（无脚本模式）</h3>
-          <p class="card__desc">你的浏览器禁用了脚本，将显示为普通链接列表。</p>
-          <ul style="margin: .75rem 0 0; padding-left: 1.1rem; line-height: 1.8">
-            <li><a href="https://zhuanlan.zhihu.com/p/1927489591159521310" target="_blank" rel="noreferrer noopener">知乎专栏 1</a></li>
-            <li><a href="https://zhuanlan.zhihu.com/p/661479451" target="_blank" rel="noreferrer noopener">知乎专栏 2</a></li>
-            <li><a href="https://mp.weixin.qq.com/s/CSCDxuJgbBHTfYnprBZsWA?from=singlemessage&scene=1&subscene=10000&sessionid=1778300679&clicktime=1778313895&enterid=1778313895&ascene=1&fasttmpl_type=0&fasttmpl_fullversion=8249144-zh_CN-zip&fasttmpl_flag=0&realreporttime=1778313895458" target="_blank" rel="noreferrer noopener">公众号文章</a></li>
-            <li><a href="https://zhuanlan.zhihu.com/p/2434328724" target="_blank" rel="noreferrer noopener">知乎专栏 3</a></li>
-            <li><a href="https://blog.csdn.net/qq_39715000/article/details/119009507" target="_blank" rel="noreferrer noopener">CSDN 文章</a></li>
-          </ul>
-        </div>
-      </noscript>
-    </section>
-
-    <section class="section section--cta reveal">
-      <div class="cta">
-        <div class="cta__text">
-          <h2 class="cta__title">想要一个更完整的博客系统？</h2>
-          <p class="cta__desc">后续可以继续加：文章详情页、标签/搜索、RSS、评论、暗色主题持久化等。</p>
-        </div>
-        <div class="cta__actions">
-          <a class="btn btn--primary" href="about.html">
-            <span class="ms" aria-hidden="true">person</span>
-            了解我
-          </a>
-          <a class="btn btn--ghost" href="contact.html">
-            <span class="ms" aria-hidden="true">mail</span>
-            发消息
-          </a>
+    <section id="shares">
+      <div class="label"><h2>分享收藏</h2><small>外部链接</small></div>
+      <div class="entries">
+        <div data-share-grid>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/1927489591159521310"><span>知乎专栏</span><b>收藏文章 1</b></a>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/661479451"><span>知乎专栏</span><b>收藏文章 2</b></a>
+        <a class="entry" href="https://mp.weixin.qq.com/s/CSCDxuJgbBHTfYnprBZsWA?from=singlemessage&amp;scene=1&amp;subscene=10000&amp;sessionid=1778300679&amp;clicktime=1778313895&amp;enterid=1778313895&amp;ascene=1&amp;fasttmpl_type=0&amp;fasttmpl_fullversion=8249144-zh_CN-zip&amp;fasttmpl_flag=0&amp;realreporttime=1778313895458"><span>公众号</span><b>收藏文章 3</b></a>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/2434328724"><span>知乎专栏</span><b>收藏文章 4</b></a>
+        <a class="entry" href="https://blog.csdn.net/qq_39715000/article/details/119009507"><span>CSDN</span><b>收藏文章 5</b></a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__left">
-        <div class="footer__brand">
-          <span class="brand__mark" aria-hidden="true">S</span>
-          <span>Snow</span>
-        </div>
-        <p class="footer__note">简约渐变风格个人博客 · 静态部署友好</p>
-      </div>
-      <div class="footer__right">
-        <a class="footer__link" href="README.md">部署</a>
-        <a class="footer__link" href="contact.html">联系</a>
-        <a class="footer__link" href="about.html">关于</a>
-      </div>
-    </div>
-    <div class="footer__bottom">© <span data-year>2026</span> Arc. Built for Cloudflare Pages.</div>
-  </footer>
-
-  <script src="script.js" defer></script>
+  <footer><span>© <span data-year>2026</span> Snow</span><a href="#top">回到顶部 ↑</a><a href="https://github.com/Snow2388">GitHub ↗</a></footer>
 </body>
 </html>

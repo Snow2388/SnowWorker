@@ -2,126 +2,71 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>关于｜Snow</title>
-  <link rel="stylesheet" href="styles.css">
-  <meta name="description" content="关于我：经历、技能栈与这个博客的理念。">
-  <meta name="color-scheme" content="dark light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&display=swap" rel="stylesheet">
+  <meta name="description" content="你好，我是 Snow。">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>
+    // Apply the saved theme before the first paint and navigation snapshot.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8e18264f37">
+  <script src="script.js?v=0c262566ab" defer></script>
 </head>
-<body>
-  <div class="bg-orb bg-orb--a" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--b" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--c" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#content">跳到主要内容</a>
-
-  <header class="topbar" data-elevate>
-    <div class="container topbar__inner">
-      <a class="brand" href="index.html" aria-label="返回首页">
-        <span class="brand__mark" aria-hidden="true">S</span>
-        <span class="brand__text">Snow</span>
-      </a>
-
-      <nav class="nav" aria-label="主导航">
-        <a class="nav__link" href="index.html">主页</a>
-        <a class="nav__link" href="posts.html">文章</a>
-        <a class="nav__link" href="projects.html">项目</a>
-        <a class="nav__link is-active" href="about.html">关于</a>
-        <a class="nav__link" href="contact.html">联系</a>
-      </nav>
-
-      <div class="topbar__actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题">
-          <span class="ms" aria-hidden="true">dark_mode</span>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" title="菜单">
-          <span class="ms" aria-hidden="true">menu</span>
-        </button>
-      </div>
-    </div>
+<body class="about" id="top">
+  <a class="skip" href="#content">跳到主要内容</a>
+  <header>
+    <a class="brand" href="index.html" aria-label="Snow 首页">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M27 5H14Q8 5 5 12H18Q24 12 27 5ZM5 27H18Q24 27 27 20H14Q8 20 5 27ZM10 12l12 8"/>
+      </svg>Snow
+    </a>
+    <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="posts.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="about.html" aria-current="page">关于<i aria-hidden="true"></i></a>
+        <a href="contact.html">联系</a>
+    </nav>
+    <button data-theme-toggle aria-label="切换明暗主题" title="切换明暗主题">
+      <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 2a8 8 0 0 0 0 16Z"/></svg>
+    </button>
   </header>
-
-  <main id="content" class="container">
-    <section class="hero reveal">
-      <div class="hero__badge">
-        <span class="ms" aria-hidden="true">person</span>
-        <span>关于我</span>
-      </div>
-      <h1 class="hero__title">做事讲结构，作品讲质感。</h1>
-      <p class="hero__desc">
-        这里是个人简介页的占位模板。你可以把下面的内容替换成真实经历、技能栈。
-      </p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="contact.html">
-          <span class="ms" aria-hidden="true">mail</span>
-          联系我
-        </a>
-        <a class="btn btn--ghost" href="projects.html">
-          <span class="ms" aria-hidden="true">folder_open</span>
-          看项目
-        </a>
+  <main id="content">
+    <div class="hero">
+      <div><h1>关于我</h1><p>你好，我是 Snow。</p></div>
+      <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 141l69-130" style="--i:0"/>
+        <path d="M24 141l69-130" style="--i:1"/>
+        <path d="M43 141l69-130" style="--i:2"/>
+        <path d="M62 141l69-130" style="--i:3"/>
+        <path d="M81 141l69-130" style="--i:4"/>
+        <path d="M100 141l69-130" style="--i:5"/>
+        <path d="M119 141l69-130" style="--i:6"/>
+        <path d="M138 141l69-130" style="--i:7"/>
+        <path d="M157 141l69-130" style="--i:8"/>
+        <path d="M176 141l69-130" style="--i:9"/>
+      </svg>
+    </div>
+    <section>
+      <div class="label"><h2>个人博客</h2></div>
+      <div class="entries">
+        <article><h3>Snow</h3><p>这里收录了我的开发笔记、个人项目和读过的文章。</p></article>
+        <a class="entry" href="contact.html"><span>联系</span><b>给我留言</b></a>
       </div>
     </section>
-
-    <section class="grid grid--2">
-      <article class="card reveal">
-        <div class="card__icon"><span class="ms" aria-hidden="true">badge</span></div>
-        <h2 class="card__title">简介</h2>
-        <p class="card__desc">一句话介绍你是谁、擅长什么。</p>
-      </article>
-
-      <article class="card reveal" style="transition-delay:80ms">
-        <div class="card__icon"><span class="ms" aria-hidden="true">history_edu</span></div>
-        <h2 class="card__title">经历</h2>
-        <p class="card__desc">按时间列出你的关键成果。</p>
-      </article>
-    </section>
-
-    <section class="section">
-      <div class="section__head reveal">
-        <h2 class="section__title">技能栈</h2>
-      </div>
-      <div class="grid grid--3">
-        <article class="card reveal">
-          <div class="card__icon"><span class="ms" aria-hidden="true">code</span></div>
-          <h3 class="card__title">前端</h3>
-          <p class="card__desc">React / TypeScript / 设计系统</p>
-        </article>
-        <article class="card reveal" style="transition-delay:80ms">
-          <div class="card__icon"><span class="ms" aria-hidden="true">dns</span></div>
-          <h3 class="card__title">后端</h3>
-          <p class="card__desc">Node / API 设计 / Cloudflare Workers</p>
-        </article>
-        <article class="card reveal" style="transition-delay:160ms">
-          <div class="card__icon"><span class="ms" aria-hidden="true">architecture</span></div>
-          <h3 class="card__title">工程化</h3>
-          <p class="card__desc">CI / CD / 自动化脚本</p>
-        </article>
+    <section>
+      <div class="label"><h2>技能栈</h2></div>
+      <div class="entries">
+        <article><h3>前端</h3><p>React / TypeScript / 设计系统</p></article>
+        <article><h3>后端</h3><p>Node / API 设计 / Cloudflare Workers</p></article>
+        <article><h3>工程化</h3><p>CI / CD / 自动化脚本</p></article>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__left">
-        <div class="footer__brand">
-          <span class="brand__mark" aria-hidden="true">S</span>
-          <span>Snow</span>
-        </div>
-        <p class="footer__note">简约渐变风格个人博客 · 静态部署友好</p>
-      </div>
-      <div class="footer__right">
-        <a class="footer__link" href="index.html">主页</a>
-        <a class="footer__link" href="posts.html">文章</a>
-        <a class="footer__link" href="projects.html">项目</a>
-      </div>
-    </div>
-    <div class="footer__bottom">© 2026 Snow. Built for Cloudflare Pages.</div>
-  </footer>
-
-  <script src="script.js" defer></script>
+  <footer><span>© <span data-year>2026</span> Snow</span><a href="#top">回到顶部 ↑</a><a href="https://github.com/Snow2388">GitHub ↗</a></footer>
 </body>
 </html>
