@@ -28,10 +28,17 @@
     root.querySelector("[data-theme-toggle]").setAttribute("aria-pressed", String(theme === "dark"));
   };
 
-  // Init theme
-  const savedTheme=readStoredTheme();
-  const initialTheme = ['dark','light'].includes(savedTheme) ? savedTheme : systemTheme();
-  applyTheme(initialTheme);
+  // The browser may restore a page from history after the theme changed elsewhere.
+  const syncTheme = () => {
+    const saved = readStoredTheme();
+    applyTheme(['dark', 'light'].includes(saved) ? saved : systemTheme());
+  };
+  syncTheme();
+  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', syncTheme);
+  window.addEventListener('storage', e => {
+    if (e.key === 'theme' || e.key === null) syncTheme();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) syncTheme(); });
 
   // Theme toggle
   const themeBtn = document.querySelector('[data-theme-toggle]');
@@ -58,7 +65,14 @@
       summaryToggle.textContent = expanded ? '收起摘要' : '展开摘要';
     };
     summaryToggle.hidden = false;
-    try { setExpanded(localStorage.getItem('snow:summary') === 'true'); } catch {}
+    const syncSummary = () => {
+      try { setExpanded(localStorage.getItem('snow:summary') === 'true'); } catch {}
+    };
+    syncSummary();
+    window.addEventListener('storage', e => {
+      if (e.key === 'snow:summary' || e.key === null) syncSummary();
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) syncSummary(); });
     root.classList.remove('expanded-at-start');
     summaryToggle.addEventListener('click', () => {
       const expanded = !recent.classList.contains('expanded');
