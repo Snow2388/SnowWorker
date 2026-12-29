@@ -24,11 +24,13 @@
 
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
+    root.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#161718':'#ffffff');
     root.querySelector("[data-theme-toggle]").setAttribute("aria-pressed", String(theme === "dark"));
   };
 
   // Init theme
-  const initialTheme = readStoredTheme() || systemTheme();
+  const savedTheme=readStoredTheme();
+  const initialTheme = ['dark','light'].includes(savedTheme) ? savedTheme : systemTheme();
   applyTheme(initialTheme);
 
   // Theme toggle
@@ -47,74 +49,24 @@
   const yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const shareGrid = document.querySelector('[data-share-grid]');
-  const getHost = (url) => {
-    try {
-      return new URL(url).hostname.replace(/^www\./, '');
-    } catch {
-      return '外链';
-    }
-  };
-  const escapeHtml = (s) =>
-    String(s)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#39;');
-
-  if (shareGrid) {
-    const renderItems = (items) => {
-      const links = [];
-      for (const item of items) {
-        if (!/^https?:\/\//i.test(item.url)) continue;
-        const link = document.createElement('a');
-        link.href = item.url;
-        link.className = 'entry';
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        const source = document.createElement('span');
-        source.textContent = item.source || getHost(item.url);
-        const title = document.createElement('b');
-        const url = new URL(item.url);
-        const fallback = url.hostname === 'zhuanlan.zhihu.com'
-          ? '专栏文章 · ' + url.pathname.split('/').pop()
-          : getHost(item.url) + url.pathname;
-        title.textContent = item.title && item.title !== item.url ? item.title : fallback;
-        if (item.description) link.title = item.description;
-        link.append(source, title);
-        links.push(link);
-      }
-      if (links.length) shareGrid.replaceChildren(...links);
+  const summaryToggle = document.querySelector('.summary-toggle');
+  if (summaryToggle) {
+    const recent = document.getElementById('recent');
+    const setExpanded = (expanded) => {
+      recent.classList.toggle('expanded', expanded);
+      summaryToggle.setAttribute('aria-expanded', String(expanded));
+      summaryToggle.textContent = expanded ? '收起摘要' : '展开摘要';
     };
-
-    (async () => {
-      try {
-        const res = await fetch('./share-data.json', { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const items = Array.isArray(data?.items) ? data.items : [];
-        if (items.length === 0) throw new Error('empty share-data');
-        renderItems(items);
-      } catch {
-        // Fallback to share-links.json (no metadata)
-        try {
-          const res2 = await fetch('./share-links.json', { cache: 'no-cache' });
-          const links = await res2.json();
-          const items = (Array.isArray(links) ? links : []).map((x) => ({
-            url: x.url,
-            source: x.source,
-            title: x.url,
-            description: '',
-            image: null
-          }));
-          if (items.length) renderItems(items);
-        } catch {
-          // ignore
-        }
-      }
-    })();
+    summaryToggle.hidden = false;
+    try { setExpanded(localStorage.getItem('snow:summary') === 'true'); } catch {}
+    root.classList.remove('expanded-at-start');
+    summaryToggle.addEventListener('click', () => {
+      const expanded = !recent.classList.contains('expanded');
+      setExpanded(expanded);
+      try { localStorage.setItem('snow:summary', String(expanded)); } catch {}
+    });
   }
+
 
   // Mail chooser modal (contact)
   const emailTrigger = document.querySelector('[data-email]');
@@ -130,30 +82,16 @@
         ta.style.position = 'fixed';
         ta.style.left = '-9999px';
         document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand('copy');
-        ta.remove();
-        return ok;
+        try {
+          ta.select();
+          return document.execCommand('copy');
+        } finally {
+          ta.remove();
+        }
       } catch {
         return false;
       }
     }
-  };
-
-  const showToast = (msg) => {
-    let toast = document.querySelector('.toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.setAttribute('role', 'status');
-      toast.className = 'toast';
-      document.body.appendChild(toast);
-    }
-    toast.textContent = msg;
-    document.body.dataset.toast = '1';
-    window.clearTimeout(showToast._t);
-    showToast._t = window.setTimeout(() => {
-      document.body.dataset.toast = '0';
-    }, 2200);
   };
 
   const ensureModal = () => {
@@ -168,7 +106,7 @@
         <div class="modal__head">
           <div>
             <h3 class="modal__title">选择你要使用的邮箱</h3>
-            <p class="modal__sub">已复制博主邮箱到剪贴板，然后会打开你选择的邮箱网页。</p>
+            <p class="modal__sub"></p>
           </div>
           <button class="icon-btn" type="button" data-modal-close aria-label="关闭">
             ×
@@ -201,8 +139,10 @@
     return overlay;
   };
 
-  if (emailTrigger) {
+  if (emailTrigger && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     const email = emailTrigger.getAttribute('data-email') || '';
+    const hint = document.querySelector('[data-email-hint]');
+    if (hint) hint.textContent = '点击复制地址并选择邮箱服务商。';
     emailTrigger.addEventListener('click', async (e) => {
       e.preventDefault();
       if (!email) return;
@@ -210,10 +150,15 @@
       overlay.querySelector('.modal__sub').textContent = copied
         ? '地址已复制，可选择邮箱服务商打开网页。'
         : '请手动复制地址：' + email;
-      overlay.showModal();
+      if (!overlay.open) overlay.showModal();
     });
 
     const overlay = ensureModal();
+    const compose=document.createElement('a');
+    compose.className='choice';
+    compose.href=emailTrigger.href;
+    compose.textContent='使用系统邮件应用 ↗';
+    overlay.querySelector('.modal__grid').prepend(compose);
     overlay.addEventListener('click', (e) => {
       const btn = e.target?.closest?.('[data-mail-url]');
       if (!btn) return;
@@ -222,146 +167,219 @@
       overlay.close();
     });
   }
+})();
 
-  // Guestbook (contact)
-  const gbForm = document.querySelector('[data-guestbook-form]');
-  const gbList = document.querySelector('[data-guestbook-list]');
-  const gbRefresh = document.querySelector('[data-guestbook-refresh]');
-  const gbFocus = document.querySelector('[data-guestbook-focus]');
-
-  const fmtTime = (iso) => {
-    try {
-      const d = new Date(iso);
-      return d.toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-    } catch {
-      return iso || '';
+(() => {
+  const photos = document.querySelectorAll('.prose a.photo');
+  if (photos.length && window.HTMLDialogElement?.prototype.showModal) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'image-viewer';
+    viewer.setAttribute('aria-label','查看大图');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '关闭 ×';
+    const image = document.createElement('img');
+    viewer.append(close,image);
+    document.body.append(viewer);
+    viewer.addEventListener('click',()=>viewer.close());
+    for (const photo of photos) {
+      photo.addEventListener('click',event=>{
+        if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src=photo.href;
+        image.alt=photo.querySelector('img').alt;
+        viewer.showModal();
+      });
     }
-  };
+  }
+  const tools = document.querySelector('.archive-tools');
+  if (tools) {
+    const input = tools.querySelector('input');
+    const buttons = [...tools.querySelectorAll('button')];
+    const groups = [...document.querySelectorAll('.archive-year')];
+    const empty = document.querySelector('.no-match');
+    const legacy = document.querySelector('.legacy');
+    const url = new URL(location.href);
+    let category = url.searchParams.get('category');
+    if (!buttons.some(b => b.dataset.categoryFilter === category)) category = '全部';
+    input.value = url.searchParams.get('q') || '';
+    const update = () => {
+      const query = input.value.trim().toLowerCase();
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === category));
+      for (const group of [...groups, legacy]) {
+        for (const entry of group.querySelectorAll('article')) {
+          entry.hidden = (category !== '全部' && category !== entry.dataset.category) ||
+            !entry.textContent.toLowerCase().includes(query);
+        }
+        group.hidden = !group.querySelector('article:not([hidden])');
+      }
+      empty.hidden = !legacy.hidden || groups.some(group => !group.hidden);
+      for (const [key,value] of [['category',category === '全部' ? '' : category],['q',query]]) {
+        if (value) url.searchParams.set(key,value);
+        else url.searchParams.delete(key);
+      }
+      if(location.protocol!=='file:' && location.href!==url.href) history.replaceState(history.state,'',url);
+    };
+    tools.hidden = false;
+    for (const btn of buttons) btn.addEventListener('click', () => {category = btn.dataset.categoryFilter;update()});
+    input.addEventListener('input',()=>{url.hash='';update()});
+    empty.querySelector('button').addEventListener('click',()=>{category='全部';input.value='';update();input.focus()});
+    update();
+  }
+  const details = document.querySelector('.toc details');
+  if(details) {
+    if(matchMedia('(max-width:760px)').matches) details.open=false;
+    const links=[...details.querySelectorAll('a')];
+    const headings=[...document.querySelectorAll('.prose h2,.prose h3')];
+    let frame=0;
+    const mark=()=>{
+      frame=0;
+      const index=Math.max(0,headings.findLastIndex(h=>h.getBoundingClientRect().top<=160));
+      links.forEach((a,i)=>i===index ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+    };
+    mark();
+    addEventListener('scroll',()=>{if(!frame) frame=requestAnimationFrame(mark)},{passive:true});
+  }
+  for(const button of document.querySelectorAll('[data-copy]')){
+    button.hidden=false;
+    button.setAttribute('aria-live','polite');
+    button.addEventListener('click',async()=>{
+      const code=button.closest('.code-block').querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent='已复制';
+      } catch {
+        const range=document.createRange();
+        range.selectNodeContents(code);
+        const selection=getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent='已选中，请手动复制';
+      }
+      clearTimeout(button.timer);
+      button.timer=setTimeout(()=>{button.textContent='复制代码'},2200);
+    });
+  }
+})();
 
-  const renderGb = (items) => {
-    if (!gbList) return;
-    if (!items?.length) {
-      gbList.innerHTML = `<div class="guestbook__empty">还没有留言，来做第一个吧。</div>`;
+(() => {
+  const grid=document.querySelector('[data-share-grid]');
+  const filters=document.querySelector('.sources');
+  if(!grid || !filters) return;
+  const entries=[...grid.querySelectorAll('.entry')];
+  const source=link=>link.querySelector('span').textContent;
+  const names=[...new Set(entries.map(source))];
+  if(names.length<2) return;
+  filters.replaceChildren();
+  for(const name of [null,...names]){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=name??'全部';
+    button.setAttribute('aria-pressed',String(name===null));
+    button.addEventListener('click',()=>{
+      for(const el of filters.children) el.setAttribute('aria-pressed',String(el===button));
+      for(const link of entries) link.hidden=name!==null && source(link)!==name;
+    });
+    filters.append(button);
+  }
+})();
+
+(() => {
+  const open=document.querySelector('button.find');
+  const dialog=document.getElementById('finder');
+  if(!open || !dialog?.showModal) return;
+  const input=dialog.querySelector('input');
+  const status=dialog.querySelector('.query-status');
+  const matches=dialog.querySelector('.matches');
+  const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+  let rows=null,loading=false;
+
+  function update(){
+    if(!rows)return;
+    const words=normalize(input.value).split(' ').filter(Boolean);
+    const found=[];
+    for(const row of rows){
+      const {text,title}=row;
+      if(!words.every(q=>text.includes(q))) continue;
+      found.push({row,score:words.reduce((score,q)=>score+(title===q?4:title.startsWith(q)?3:title.includes(q)?2:1),0)});
+    }
+    found.sort((a,b)=>b.score-a.score);
+    const shown=found.slice(0,words.length?40:6);
+    status.textContent=!words.length?'快速访问':found.length===0?'没有匹配的内容，试试更短的关键词。':
+      '找到 '+found.length+' 项'+(found.length>shown.length?'，仅显示前 40 项':'');
+    matches.replaceChildren();
+    for(const {row:{item}} of shown){
+      const a=document.createElement('a');
+      const label=document.createElement('small');
+      const title=document.createElement('b');
+      const note=document.createElement('span');
+      const url=new URL(item.href,location.origin);
+      if(!['http:','https:'].includes(url.protocol))continue;
+      const external=url.origin!==location.origin;
+      a.href=url.href;
+      if(external){a.rel='noopener noreferrer';a.target='_blank'}
+      label.textContent=item.group;
+      title.textContent=item.title;
+      note.textContent=item.note;
+      a.append(label,title,note);
+      a.dataset.arrow=external?'↗':'→';
+      matches.append(a);
+    }
+    matches.scrollTop=0;
+  }
+  async function show(){
+    if(dialog.open || document.querySelector('dialog[open]')) return;
+    dialog.showModal();
+    input.focus({preventScroll:true});
+    input.select();
+    if(rows || loading)return;
+    loading=true;
+    status.textContent='正在加载…';
+    try {
+      const res=await fetch(open.dataset.index,{signal:AbortSignal.timeout(8000)});
+      if(!res.ok)throw Error();
+      rows=(await res.json()).map(item=>({
+        item,title:normalize(item.title),
+        text:normalize([item.group,item.title,item.note,...(item.keys||[])].join(' '))
+      }));
+      update();
+    }catch{
+      rows=null;
+      status.textContent='搜索暂时不可用，请关闭后重试。';
+    }finally{loading=false}
+  }
+  open.hidden=false;
+  open.addEventListener('click',show);
+  dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{
+    if(e.target===dialog || e.target.closest('a'))dialog.close();
+  });
+  input.addEventListener('input',update);
+  dialog.addEventListener('keydown',e=>{
+    if(e.isComposing) return;
+    if(e.key==='Escape'){
+      e.preventDefault();
+      dialog.close();
       return;
     }
-    gbList.innerHTML = items
-      .map((it) => {
-        const name = (it.name || '匿名').trim() || '匿名';
-        const msg = it.message || '';
-        const time = fmtTime(it.created_at);
-        return `
-          <div class="gb-item">
-            <div class="gb-item__top">
-              <div class="gb-item__name">${escapeHtml(name)}</div>
-              <div class="gb-item__time">${escapeHtml(time)}</div>
-            </div>
-            <div class="gb-item__msg">${escapeHtml(msg)}</div>
-          </div>
-        `;
-      })
-      .join('');
-  };
-
-  const loadGb = async () => {
-    if (!gbList) return;
-    if (gbRefresh) gbRefresh.disabled = true;
-    try {
-      const res = await fetch('/api/guestbook', { cache: 'no-store' });
-      const ct = (res.headers.get('content-type') || '').toLowerCase();
-      const text = await res.text();
-      if (!ct.includes('application/json')) {
-        throw new Error(
-          `接口返回了非 JSON（${res.status} ${res.statusText}）。这通常表示 Functions 未生效，或本地使用静态服务器预览导致 /api 路由回退。`
-        );
-      }
-      let data;
-      try {
-        data = JSON.parse(text);
-      } catch {
-        throw new Error('接口返回 JSON 解析失败（可能被 HTML 错误页替换）。');
-      }
-      if (!res.ok || !data?.ok) throw new Error(data?.error || 'load failed');
-      renderGb(data.items);
-    } catch (e) {
-      gbList.innerHTML = `<div class="guestbook__empty">留言加载失败：${escapeHtml(e?.message || String(e))}</div>`;
-    } finally {
-      if (gbRefresh) gbRefresh.disabled = false;
-    }
-  };
-
-  if (gbList) {
-    loadGb();
-  }
-  if (gbRefresh) gbRefresh.addEventListener('click', loadGb);
-  if (gbFocus) {
-    gbFocus.addEventListener('click', () => {
-      const ta = gbForm?.querySelector('textarea[name="message"]');
-      if (ta) ta.focus();
-    });
-  }
-
-  if (gbForm) {
-    const message = gbForm.elements.message;
-    const count = gbForm.querySelector('[data-count]');
-    const updateCount = () => {
-      count.textContent = message.value.length + ' / ' + message.maxLength;
-    };
-    message.addEventListener('input', updateCount);
-    window.addEventListener('pageshow', updateCount);
-    gbForm.addEventListener('submit', async (e) => {
+    const first=matches.firstElementChild;
+    if(!first)return;
+    if(e.target===input && e.key==='Enter'){
       e.preventDefault();
-      const submitBtn = gbForm.querySelector('[data-guestbook-submit]');
-      const hint = document.querySelector('[data-guestbook-hint]');
-      const formData = new FormData(gbForm);
-      const payload = {
-        name: String(formData.get('name') || ''),
-        message: String(formData.get('message') || ''),
-        website: String(formData.get('website') || '')
-      };
-
-      if (!payload.message.trim()) {
-        showToast('请先写点内容再提交');
-        return;
-      }
-
-      const prev = submitBtn?.innerHTML;
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `提交中…`;
-      }
-      if (hint) hint.textContent = '正在提交…';
-
-      try {
-        const res = await fetch('/api/guestbook', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const ct = (res.headers.get('content-type') || '').toLowerCase();
-        const text = await res.text();
-        if (!ct.includes('application/json')) {
-          throw new Error(`接口返回了非 JSON（${res.status} ${res.statusText}），提交未生效。`);
-        }
-        let data;
-        try {
-          data = JSON.parse(text);
-        } catch {
-          throw new Error('接口返回 JSON 解析失败（可能被 HTML 错误页替换）。');
-        }
-        if (!res.ok || !data?.ok) throw new Error(data?.error || 'submit failed');
-        showToast('留言成功，感谢支持');
-        gbForm.reset();
-        updateCount();
-        await loadGb();
-      } catch (err) {
-        showToast(`提交失败：${err?.message || String(err)}`);
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          if (prev) submitBtn.innerHTML = prev;
-        }
-        if (hint) hint.textContent = '提示：留言公开可见。';
-      }
-    });
-  }
+      first.click();
+    }else if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+      const a=e.target.closest('a');
+      e.preventDefault();
+      if(e.key==='ArrowDown') (a?a.nextElementSibling||first:first).focus();
+      else (a?a.previousElementSibling||input:matches.lastElementChild).focus();
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.isComposing || e.defaultPrevented || e.altKey || e.shiftKey)return;
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){
+      e.preventDefault();
+      if(dialog.open)dialog.close();else show();
+    }
+  });
+  addEventListener('pagehide',()=>{if(dialog.open)dialog.close()});
 })();
