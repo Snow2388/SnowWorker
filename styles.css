@@ -319,7 +319,7 @@ nav a:focus-visible::after { transform: scaleX(1) }
 .prose h3 { font-size:1.18em }
 .prose a { text-decoration:underline; text-underline-offset:4px }
 .prose blockquote { margin:1.5em 0; border-left:2px solid; padding-left:1.2em; color:var(--muted) }
-.prose img { display:block; width:auto; max-width:100%; height:auto; margin:1.7em auto }
+.prose img { display:block; max-width:100%; height:auto; margin:1.7em auto }
 .photo {cursor:zoom-in}
 .image-viewer {max-width:96vw;max-height:96vh;background:var(--paper);color:var(--ink);padding:0;border:0;cursor:zoom-out}
 .image-viewer::backdrop {background:#000b}
@@ -383,7 +383,11 @@ nav a:focus-visible::after { transform: scaleX(1) }
 .work-meta h2 { font-size:17px }
 .projects .prose>p:first-of-type img,.projects .prose>a:first-child img { margin-top:0 }
 .projects .prose img { border:1px solid var(--rule) }
-.projects .prose img[height][width] { max-height:80vh; object-fit:contain }
+.projects .prose img[height][width] {
+  max-height:80vh;
+  max-width:min(100%,calc((80vh - 2px) * var(--image-ratio) + 2px));
+  object-fit:contain;
+}
 [data-slot=about] article p { white-space:pre-line; font-size:17px }
 [data-slot=about] article h3 { margin-top:1.5em; font-weight:600 }
 @media(hover:hover) {
