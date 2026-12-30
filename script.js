@@ -206,6 +206,80 @@
       });
     }
   }
+  // Cards are ordinary external links without JavaScript. Create a browsing
+  // context only after the reader explicitly requests the embedded page.
+  let openCard, panelIndex=0;
+  for (const button of document.querySelectorAll('.prose .link-expand')) {
+    const card=button.closest('.link-card');
+    const destination=card.querySelector('.link-destination');
+    if(destination?.protocol!=='https:' || destination.origin!==button.dataset.frameOrigin ||
+       destination.username || destination.password)continue;
+    const title=destination.querySelector('.link-title').firstChild.textContent;
+    const panel=document.createElement('div');
+    panel.className='link-panel';
+    panel.hidden=true;
+    do { panel.id='embedded-page-'+(++panelIndex); } while(document.getElementById(panel.id));
+    card.append(panel);
+    button.setAttribute('aria-controls',panel.id);
+    button.setAttribute('aria-label','展开网页 · '+title);
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      openCard?.close(false);
+      const frame=document.createElement('iframe');
+      frame.title=title;
+      frame.setAttribute('sandbox','allow-scripts');
+      frame.setAttribute('referrerpolicy','no-referrer');
+      frame.setAttribute('credentialless','');
+      const bar=document.createElement('div');
+      bar.className='link-toolbar';
+      const host=document.createElement('span');
+      host.dir='ltr';
+      host.textContent=destination.hostname;
+      const visit=destination.cloneNode(false);
+      visit.className='link-visit';
+      visit.textContent='单独打开 ↗';
+      const collapse=document.createElement('button');
+      collapse.type='button';
+      collapse.textContent='收起 ×';
+      bar.append(host,visit,collapse);
+      const close=(focus=true,failed=false)=>{
+        if(openCard?.frame!==frame)return;
+        clearTimeout(timer);
+        openCard=null;
+        panel.replaceChildren();
+        panel.hidden=true;
+        card.classList.remove('is-open');
+        button.setAttribute('aria-expanded','false');
+        if(failed){
+          button.hidden=true;
+          const note=document.createElement('span');
+          note.className='link-note';
+          note.setAttribute('role','status');
+          note.textContent='暂时无法内嵌，请点击标题打开原网页。';
+          card.append(note);
+        }
+        if(focus)(failed?destination:button).focus();
+      };
+      const fail=()=>close(panel.contains(document.activeElement),true);
+      const timer=setTimeout(fail,15000);
+      frame.addEventListener('load',()=>clearTimeout(timer),{once:true});
+      frame.addEventListener('error',fail,{once:true});
+      collapse.addEventListener('click',()=>close());
+      openCard={frame,close};
+      card.classList.add('is-open');
+      button.setAttribute('aria-expanded','true');
+      panel.hidden=false;
+      frame.src=destination.href;
+      panel.replaceChildren(bar,frame);
+      collapse.focus({preventScroll:true});
+      const top=card.getBoundingClientRect().top;
+      if(top<82 || top>innerHeight*.4)card.scrollIntoView({block:'start'});
+    });
+  }
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]'))openCard?.close();
+  });
+  window.addEventListener('pagehide',()=>openCard?.close(false));
   const tools = document.querySelector('.archive-tools');
   if (tools) {
     const input = tools.querySelector('input');

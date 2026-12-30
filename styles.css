@@ -356,6 +356,51 @@ nav a:focus-visible::after { transform: scaleX(1) }
   .prose pre {padding:12px}
 }
 
+/* The same quiet, thin rules as the archive. Never reserve space for a missing cover. */
+.prose .link-card {
+  --card-pad:clamp(14px,2vw,18px);
+  position:relative; margin:1.45em 0; padding:var(--card-pad); border:1px solid var(--rule);
+  border-radius:8px; line-height:1.55; overflow-wrap:anywhere; scroll-margin-top:24px;
+}
+.prose .link-destination { display:block; text-decoration:none }
+.link-card.has-cover { padding-left:calc(29% + 2 * var(--card-pad)) }
+.link-cover { position:absolute; left:var(--card-pad); width:29%; top:50%; transform:translateY(-50%) }
+.prose .link-cover img {
+  width:auto; max-height:clamp(115px,11vw,136px); object-fit:contain; border-radius:4px;
+  border:1px solid var(--rule); margin:0 auto;
+}
+.link-card.has-cover:not(.is-open) { min-height:clamp(145px,15vw,174px); display:flex; flex-direction:column; justify-content:center; align-items:flex-start }
+.link-host,.link-note { display:block; color:var(--muted); font-size:13px; letter-spacing:.015em }
+.link-title,.link-summary { display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden }
+.link-title { margin-top:2px; font-size:1.15em; line-height:1.4; font-weight:650; letter-spacing:-.025em; -webkit-line-clamp:2 }
+.link-title span { font-size:.8em; font-weight:400; white-space:nowrap }
+.link-summary { color:var(--muted); margin-top:5px; font-size:15px; line-height:1.7; -webkit-line-clamp:3 }
+.link-destination:hover .link-title,.link-toolbar button:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
+.link-expand:not([hidden]) {
+  margin-top:14px; padding:8px 14px; min-height:42px; color:var(--paper); background:var(--ink);
+  font-size:14px; font-weight:520; border-radius:5px;
+}
+.link-expand:hover { opacity:.86 }
+.link-expand:focus-visible { outline-color:var(--ink) }
+.link-expand span { margin-left:5px }
+.link-note { margin-top:10px }
+.prose .link-card.is-open { padding:0; overflow:hidden }
+.link-card.is-open > :is(.link-expand,.link-destination) { display:none }
+.link-toolbar {
+  display:flex; gap:18px; align-items:center; font-size:14px; padding:6px 15px; background:var(--soft);
+  border-bottom:1px solid var(--rule); white-space:nowrap;
+}
+.link-toolbar span { flex:1; min-width:0; text-overflow:ellipsis; overflow:hidden; color:var(--muted) }
+.link-toolbar a,.link-toolbar button { display:inline-flex; min-height:42px; align-items:center }
+.link-panel iframe { display:block; width:100%; height:clamp(330px,58vh,600px); border:0; background:var(--paper) }
+@media(max-width:650px) {
+  .link-card.has-cover { padding-left:var(--card-pad) }
+  .link-cover { display:block; position:static; width:100%; transform:none; margin-bottom:14px }
+  .prose .link-cover img { max-height:220px }
+  .link-toolbar { gap:12px; padding:5px 12px }
+  .link-summary { font-size:14px }
+}
+
 /* Shared project layouts */
 .working,.all-links { display:block; margin-top:8px; font-size:14px; color:var(--ink) }
 .all-links { padding:15px 0; margin:0; border-top:1px solid var(--rule); color:var(--muted) }
@@ -383,7 +428,7 @@ nav a:focus-visible::after { transform: scaleX(1) }
 .work-meta h2 { font-size:17px }
 .projects .prose>p:first-of-type img,.projects .prose>a:first-child img { margin-top:0 }
 .projects .prose img { border:1px solid var(--rule) }
-.projects .prose img[height][width] {
+.projects .prose :not(.link-cover)>img[height][width] {
   max-height:80vh;
   max-width:min(100%,calc((80vh - 2px) * var(--image-ratio) + 2px));
   object-fit:contain;
