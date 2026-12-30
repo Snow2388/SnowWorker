@@ -25,7 +25,7 @@
 .work-meta h2 { font-size:17px }
 .projects .prose>p:first-of-type img,.projects .prose>a:first-child img { margin-top:0 }
 .projects .prose img { border:1px solid var(--rule) }
-.projects .prose img[height][width] {
+.projects .prose :not(.link-cover)>img[height][width] {
   max-height:80vh;
   max-width:min(100%,calc((80vh - 2px) * var(--image-ratio) + 2px));
   object-fit:contain;
