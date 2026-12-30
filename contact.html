@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>联系｜Snow</title>
-  <meta name="description" content="欢迎交流项目，也可以随意留言。">
+  <meta name="description" content="欢迎通过邮件交流项目。">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
+    document.documentElement.classList.add('js');
     // Apply the saved theme before the first paint and navigation snapshot.
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8e18264f37">
-  <script src="script.js?v=0c262566ab" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c4345798aa">
+  <script src="script.js?v=4bad0c3d25" defer></script>
 </head>
 <body class="contact" id="top">
   <a class="skip" href="#content">跳到主要内容</a>
@@ -27,7 +28,7 @@
     <nav aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="posts.html">文章</a>
-        <a href="projects.html">项目</a>
+        <a href="projects.html">作品</a>
         <a href="about.html">关于</a>
         <a href="contact.html" aria-current="page">联系<i aria-hidden="true"></i></a>
     </nav>
@@ -37,7 +38,7 @@
   </header>
   <main id="content">
     <div class="hero">
-      <div><h1>联系</h1><p>欢迎交流项目，也可以随意留言。</p></div>
+      <div><h1>联系</h1><p>欢迎通过邮件交流项目。</p></div>
       <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M5 141l69-130" style="--i:0"/>
         <path d="M24 141l69-130" style="--i:1"/>
@@ -51,40 +52,12 @@
         <path d="M176 141l69-130" style="--i:9"/>
       </svg>
     </div>
-    <section>
-      <div class="label"><h2>联系方式</h2><small><button data-guestbook-focus>写留言 ↓</button></small></div>
+    <section data-slot="contact">
+      <div class="label"><h2>联系方式</h2></div>
       <div class="entries">
-        <article><h3>邮箱</h3><button class="email" data-email="zqh2388202121@gmail.com">zqh2388202121@gmail.com</button><p>点击复制地址并选择邮箱服务商。</p></article>
+        <article><h3>邮箱</h3><a class="email" href="mailto:zqh2388202121@gmail.com" data-email="zqh2388202121@gmail.com">zqh2388202121@gmail.com</a><p data-email-hint>点击地址写邮件。</p></article>
         <a class="entry" href="https://github.com/Snow2388"><span>GitHub</span><b>Snow2388</b></a>
-        <a class="entry" href="https://space.bilibili.com/401225985?spm_id_from=333.1007.0.0"><span>Bilibili</span><b>个人主页</b></a>
-      </div>
-    </section>
-    <section>
-      <div class="label"><h2>留言板</h2><small>留言公开可见，请勿填写敏感信息。</small></div>
-      <div class="entries">
-        <form method="post" action="/api/guestbook" class="guestbook" data-guestbook-form>
-            <label class="field">
-              <span class="field__label">昵称（可选）</span>
-              <input class="input" name="name" maxlength="40" placeholder="匿名也可以" autocomplete="nickname">
-            </label>
-            <label class="field">
-              <span class="field__label">留言内容 <span data-count>0 / 800</span></span>
-              <textarea class="textarea" name="message" maxlength="800" rows="5" placeholder="想说点什么？" required></textarea>
-            </label>
-            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="guestbook__actions">
-              <button class="btn btn--primary" type="submit" data-guestbook-submit>
-                提交留言
-              </button>
-              <div class="guestbook__hint" data-guestbook-hint>提示：留言公开可见。</div>
-            </div>
-          </form>
-      </div>
-    </section>
-    <section>
-      <div class="label"><h2>最新留言</h2><small><button data-guestbook-refresh>刷新 <span aria-hidden="true">↻</span></button></small></div>
-      <div class="entries">
-        <div data-guestbook-list aria-live="polite">正在加载留言…</div>
+        <a class="entry" href="https://space.bilibili.com/401225985"><span>Bilibili</span><b>个人主页</b></a>
       </div>
     </section>
   </main>

@@ -7,14 +7,15 @@
   <meta name="description" content="写作、设计和开发笔记">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
+    document.documentElement.classList.add('js');
     // Apply the saved theme before the first paint and navigation snapshot.
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8e18264f37">
-  <script src="script.js?v=0c262566ab" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c4345798aa">
+  <script src="script.js?v=4bad0c3d25" defer></script>
 </head>
 <body class="posts" id="top">
   <a class="skip" href="#content">跳到主要内容</a>
@@ -27,7 +28,7 @@
     <nav aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="posts.html" aria-current="page">文章<i aria-hidden="true"></i></a>
-        <a href="projects.html">项目</a>
+        <a href="projects.html">作品</a>
         <a href="about.html">关于</a>
         <a href="contact.html">联系</a>
     </nav>
@@ -51,7 +52,7 @@
         <path d="M176 141l69-130" style="--i:9"/>
       </svg>
     </div>
-    <section>
+    <section data-slot="posts">
       <div class="label"><h2>文章摘要</h2><small>2026</small></div>
       <div class="entries">
         <article id="post-1"><time>2026-05-09</time><h3>如何搭一个“够用又好看”的静态博客</h3><p>信息架构、排版节奏、动效边界，以及保持长期维护的策略。</p></article>

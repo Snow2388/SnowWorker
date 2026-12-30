@@ -1,13 +1,16 @@
 {
-  "name": "cloudflare-pages-demo",
+  "name": "snow-worker",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "shares": "node ./scripts/fetch-shares.mjs",
-    "build": "npm run shares",
-    "dev:pages": "wrangler pages dev .",
-    "start": "npx serve . -s",
-    "deploy": "wrangler pages publish . --project-name your-pages-project"
+    "build": "npm run check",
+    "check": "node --check script.js && node --check ui/details.mjs && node --check ui/reading.js && node --check ui/profile.js && node --check ui/discovery.js && node --check scripts/fetch-shares.mjs && node --check scripts/published.mjs && node scripts/site.mjs",
+    "versions": "node scripts/site.mjs --versions",
+    "export": "node scripts/site.mjs --export",
+    "preview": "node scripts/site.mjs --preview",
+    "published": "node scripts/published.mjs",
+    "start": "npm run preview"
   },
   "devDependencies": {}
 }

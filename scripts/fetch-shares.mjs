@@ -157,11 +157,25 @@ const main = async () => {
   // Ensure scripts dir exists when run from clean checkout
   await mkdir(path.join(rootDir, 'scripts'), { recursive: true });
 
+  const previous = await readFile(outputPath, 'utf8').catch(error => {
+    if (error.code === 'ENOENT') return '{"items":[]}';
+    throw error;
+  });
+  const saved = new Map(JSON.parse(previous).items.map(item => [item.url, item]));
   const out = [];
   for (let i = 0; i < links.length; i++) {
     const item = links[i];
     if (!item?.url) continue;
-    out.push(await buildItem(item));
+    const result = await buildItem(item);
+    const prior = saved.get(item.url);
+    if (result.error || result.title === item.url) {
+      if (prior?.title && prior.title !== item.url) {
+        result.title = prior.title;
+        result.description = prior.description;
+        result.image = prior.image;
+      }
+    }
+    out.push(result);
     // Be polite
     if (i < links.length - 1) await sleep(650);
   }

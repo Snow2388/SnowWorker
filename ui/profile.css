@@ -1,0 +1,66 @@
+/* Shared project layouts */
+.working,.all-links { display:block; margin-top:8px; font-size:14px; color:var(--ink) }
+.all-links { padding:15px 0; margin:0; border-top:1px solid var(--rule); color:var(--muted) }
+#recent time small { display:block; font:inherit; font-size:.9em; line-height:1.5 }
+#shares .entry div { flex:1; min-width:0 }
+#shares .entry p { font-size:14px; margin-top:4px }
+#shares .entry span { overflow-wrap:anywhere }
+#shares .entry { align-items:baseline }
+.sources button { overflow-wrap:anywhere; max-width:100% }
+.featured { grid-column:1/-1 }
+.featured .label a { margin-left:auto; color:var(--muted); font-size:14px }
+.featured .showcase { min-width:0 }
+.work { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,5vw,100px); align-items:center; padding:clamp(24px,2.2vw,52px) 0 }
+.work-shot { background:var(--soft); padding:6% 9%; display:block; overflow:hidden }
+.work-shot img { display:block; width:100%; height:auto; max-height:38vh; object-fit:contain; border:1px solid var(--rule) }
+.work-text h3 { font-size:clamp(26px,2.6vw,58px); letter-spacing:-.045em; line-height:1.3; margin:12px 0; font-weight:650 }
+.work-text h3 span { font-size:.75em; font-weight:400; display:inline-block; margin-left:5px }
+.work-text p { max-width:28em; font-size:clamp(15px,1.1vw,21px) }
+.work-links { display:flex; gap:12px 24px; margin-top:20px; flex-wrap:wrap; font-size:15px }
+.work-links:empty { display:none }
+.only-work { display:block }
+.only-work .entries { padding:0 }
+.work-meta { font-size:15px; padding:0 }
+.work-meta p,.projects .post-title p { margin-top:8px }
+.work-meta h2 { font-size:17px }
+.projects .prose>p:first-of-type img,.projects .prose>a:first-child img { margin-top:0 }
+.projects .prose img { border:1px solid var(--rule) }
+.projects .prose img[height][width] {
+  max-height:80vh;
+  max-width:min(100%,calc((80vh - 2px) * var(--image-ratio) + 2px));
+  object-fit:contain;
+}
+[data-slot=about] article p { white-space:pre-line; font-size:17px }
+[data-slot=about] article h3 { margin-top:1.5em; font-weight:600 }
+@media(hover:hover) {
+  .work a:hover,.featured .label a:hover,.working:hover,.all-links:hover,.byline a:hover { text-decoration:underline; text-underline-offset:5px }
+  .work-text h3 a:hover { text-decoration:none }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .work-shot img,.work-text h3 span { transition:transform .18s ease-out }
+  .work-shot:hover img { transform:translateY(-3px) }
+  .work:hover h3 span { transform:translateX(5px) }
+}
+@media(min-width:1280px){
+  .index main.single section { grid-column:1/-1; padding-inline:0; border-right:0 }
+  .single #shares::before,.single #shares::after { display:none }
+  #shares .label { flex-wrap:wrap }
+  .links .sources { display:flex; margin-top:12px; gap:0 18px }
+}
+@media(min-width:761px) and (max-width:1279px){
+  .featured .showcase { padding-left:30px }
+  .work { gap:24px }
+  .featured .label a { display:inline-block; margin-top:10px }
+  .sources { display:flex; max-width:none }
+}
+@media(max-width:760px){
+  .work { grid-template-columns:1fr; gap:20px }
+  .work-text h3 { margin:6px 0 }
+  .work-links { margin-top:12px }
+  .work-meta { margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--rule) }
+  .work-meta h2,.work-meta p { display:inline; margin-right:14px }
+  .links #shares .label { justify-content:flex-start }
+  .links #shares .label h2 { display:none }
+  .working { font-size:13px }
+  [data-slot=about] article p { font-size:16px }
+}

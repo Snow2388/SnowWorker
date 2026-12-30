@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Snow｜个人博客</title>
-  <meta name="description" content="开发笔记与个人项目">
+  <meta name="description" content="游戏开发、虚幻引擎与日常">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
+    document.documentElement.classList.add('js');
     // Apply the saved theme before the first paint and navigation snapshot.
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8e18264f37">
-  <script src="script.js?v=0c262566ab" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c4345798aa">
+  <script src="script.js?v=4bad0c3d25" defer></script>
 </head>
 <body class="index" id="top">
   <a class="skip" href="#content">跳到主要内容</a>
@@ -27,7 +28,7 @@
     <nav aria-label="主导航">
         <a href="index.html" aria-current="page">首页<i aria-hidden="true"></i></a>
         <a href="posts.html">文章</a>
-        <a href="projects.html">项目</a>
+        <a href="projects.html">作品</a>
         <a href="about.html">关于</a>
         <a href="contact.html">联系</a>
     </nav>
@@ -37,7 +38,7 @@
   </header>
   <main id="content">
     <div class="hero">
-      <div><h1 class="wordmark">Snow.</h1><p>开发笔记与个人项目</p></div>
+      <div class="intro"><h1 class="wordmark">Snow.</h1><p>游戏开发、虚幻引擎与日常</p></div>
       <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M5 141l69-130" style="--i:0"/>
         <path d="M24 141l69-130" style="--i:1"/>
@@ -51,24 +52,41 @@
         <path d="M176 141l69-130" style="--i:9"/>
       </svg>
     </div>
-    <section>
-      <div class="label"><h2>最近文章</h2><small>2026</small></div>
-      <div class="entries">
-        <a class="entry" href="posts.html#post-1"><span>05.09</span><b>如何搭一个“够用又好看”的静态博客</b></a>
-        <a class="entry" href="posts.html#post-2"><span>05.01</span><b>把复杂问题讲清楚：写作的最小方法论</b></a>
-        <a class="entry" href="posts.html#post-3"><span>04.22</span><b>从 0 到 1：一套干净的前端样式体系</b></a>
-        <a class="entry" href="posts.html#post-4"><span>04.10</span><b>动效不是炫技：如何让交互更“有感觉”</b></a>
+    <section data-slot="recent">
+      <div class="label">
+        <h2>旧文摘要</h2>
+        <small>2026</small>
+        <button class="summary-toggle" hidden aria-expanded="false" aria-controls="recent">展开摘要</button>
+      </div>
+      <div class="entries" id="recent">
+        <a class="entry" href="posts.html#post-1">
+          <time datetime="2026-05-09">05.09</time>
+          <div><b>如何搭一个“够用又好看”的静态博客</b><p>信息架构、排版节奏、动效边界，以及保持长期维护的策略。</p></div>
+        </a>
+        <a class="entry" href="posts.html#post-2">
+          <time datetime="2026-05-01">05.01</time>
+          <div><b>把复杂问题讲清楚：写作的最小方法论</b><p>结论先行、论据分层、行动导向，让你的文章更“可用”。</p></div>
+        </a>
+        <a class="entry" href="posts.html#post-3">
+          <time datetime="2026-04-22">04.22</time>
+          <div><b>从 0 到 1：一套干净的前端样式体系</b><p>变量、组件、间距、排版——让 UI 一致性变成默认结果。</p></div>
+        </a>
+        <a class="entry" href="posts.html#post-4">
+          <time datetime="2026-04-10">04.10</time>
+          <div><b><span>动效不是炫技：</span><span>如何让交互更“有感觉”</span></b><p>用少量、可预测、可中断的动画，提升反馈而不是打断阅读。</p></div>
+        </a>
       </div>
     </section>
-    <section id="shares">
-      <div class="label"><h2>分享收藏</h2><small>外部链接</small></div>
+    <section id="shares" data-slot="shares">
+      <div class="label">
+        <h2>分享收藏</h2>
+        <div class="sources" role="group" aria-label="按来源筛选收藏"></div>
+      </div>
       <div class="entries">
         <div data-share-grid>
-        <a class="entry" href="https://zhuanlan.zhihu.com/p/1927489591159521310"><span>知乎专栏</span><b>收藏文章 1</b></a>
-        <a class="entry" href="https://zhuanlan.zhihu.com/p/661479451"><span>知乎专栏</span><b>收藏文章 2</b></a>
-        <a class="entry" href="https://mp.weixin.qq.com/s/CSCDxuJgbBHTfYnprBZsWA?from=singlemessage&amp;scene=1&amp;subscene=10000&amp;sessionid=1778300679&amp;clicktime=1778313895&amp;enterid=1778313895&amp;ascene=1&amp;fasttmpl_type=0&amp;fasttmpl_fullversion=8249144-zh_CN-zip&amp;fasttmpl_flag=0&amp;realreporttime=1778313895458"><span>公众号</span><b>收藏文章 3</b></a>
-        <a class="entry" href="https://zhuanlan.zhihu.com/p/2434328724"><span>知乎专栏</span><b>收藏文章 4</b></a>
-        <a class="entry" href="https://blog.csdn.net/qq_39715000/article/details/119009507"><span>CSDN</span><b>收藏文章 5</b></a>
+        <a class="entry" href="https://mp.weixin.qq.com/s/CSCDxuJgbBHTfYnprBZsWA"><span>公众号</span><b>UE5 从 5.7 到 5.8，新增了哪些内置插件？</b></a>
+        <a class="entry" href="https://zhuanlan.zhihu.com/p/2434328724"><span>知乎专栏</span><b>UnLua 调试设置</b></a>
+        <a class="entry" href="https://blog.csdn.net/qq_39715000/article/details/119009507"><span>CSDN</span><b>Git 与 TortoiseGit 的安装和配置</b></a>
         </div>
       </div>
     </section>

@@ -7,14 +7,15 @@
   <meta name="description" content="你好，我是 Snow。">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
+    document.documentElement.classList.add('js');
     // Apply the saved theme before the first paint and navigation snapshot.
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8e18264f37">
-  <script src="script.js?v=0c262566ab" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c4345798aa">
+  <script src="script.js?v=4bad0c3d25" defer></script>
 </head>
 <body class="about" id="top">
   <a class="skip" href="#content">跳到主要内容</a>
@@ -27,7 +28,7 @@
     <nav aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="posts.html">文章</a>
-        <a href="projects.html">项目</a>
+        <a href="projects.html">作品</a>
         <a href="about.html" aria-current="page">关于<i aria-hidden="true"></i></a>
         <a href="contact.html">联系</a>
     </nav>
@@ -51,19 +52,12 @@
         <path d="M176 141l69-130" style="--i:9"/>
       </svg>
     </div>
-    <section>
-      <div class="label"><h2>个人博客</h2></div>
+    <section data-slot="about">
+      <div class="label"><h2>这里写什么</h2></div>
       <div class="entries">
-        <article><h3>Snow</h3><p>这里收录了我的开发笔记、个人项目和读过的文章。</p></article>
-        <a class="entry" href="contact.html"><span>联系</span><b>给我留言</b></a>
-      </div>
-    </section>
-    <section>
-      <div class="label"><h2>技能栈</h2></div>
-      <div class="entries">
-        <article><h3>前端</h3><p>React / TypeScript / 设计系统</p></article>
-        <article><h3>后端</h3><p>Node / API 设计 / Cloudflare Workers</p></article>
-        <article><h3>工程化</h3><p>CI / CD / 自动化脚本</p></article>
+        <article><h3>开发笔记与生活记录</h3><p>我把做项目时遇到的问题、试过的办法和日常见闻记在这里。读到值得再看的文章，也会收进首页的分享收藏。</p></article>
+        <a class="entry" href="projects.html"><span>作品</span><b>我做的项目</b></a>
+        <a class="entry" href="contact.html"><span>联系</span><b>邮件与社交主页</b></a>
       </div>
     </section>
   </main>

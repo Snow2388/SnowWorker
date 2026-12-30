@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>项目｜Snow</title>
+  <title>作品｜Snow</title>
   <meta name="description" content="个人项目与实验">
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script>
+    document.documentElement.classList.add('js');
     // Apply the saved theme before the first paint and navigation snapshot.
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=8e18264f37">
-  <script src="script.js?v=0c262566ab" defer></script>
+  <link rel="stylesheet" href="styles.css?v=c4345798aa">
+  <script src="script.js?v=4bad0c3d25" defer></script>
 </head>
 <body class="projects" id="top">
   <a class="skip" href="#content">跳到主要内容</a>
@@ -27,7 +28,7 @@
     <nav aria-label="主导航">
         <a href="index.html">首页</a>
         <a href="posts.html">文章</a>
-        <a href="projects.html" aria-current="page">项目<i aria-hidden="true"></i></a>
+        <a href="projects.html" aria-current="page">作品<i aria-hidden="true"></i></a>
         <a href="about.html">关于</a>
         <a href="contact.html">联系</a>
     </nav>
@@ -37,7 +38,7 @@
   </header>
   <main id="content">
     <div class="hero">
-      <div><h1>项目</h1><p>个人项目与实验</p></div>
+      <div><h1>作品</h1><p>个人项目与实验</p></div>
       <svg viewBox="0 0 252 150" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M5 141l69-130" style="--i:0"/>
         <path d="M24 141l69-130" style="--i:1"/>
@@ -51,21 +52,15 @@
         <path d="M176 141l69-130" style="--i:9"/>
       </svg>
     </div>
-    <section>
-      <div class="label"><h2>本站</h2></div>
+    <section data-slot="projects">
+      <div class="label"><h2>个人网站</h2></div>
       <div class="entries">
-        <a class="entry" href="https://github.com/Snow2388/SnowWorker"><span>GitHub</span><b>SnowWorker</b></a>
-      </div>
-    </section>
-    <section>
-      <div class="label"><h2>示例项目</h2></div>
-      <div class="entries examples">
-        <article><h3>Project Aurora</h3><p>一个强调速度与可读性的静态博客模板。</p></article>
-        <article><h3>Metrics Lite</h3><p>轻量可观测性面板：从日志到指标，重点是“用起来不累”。</p></article>
-        <article><h3>UI Polish Kit</h3><p>一套“微交互”组件：按钮、卡片、骨架屏与过渡曲线。</p></article>
-        <article><h3>Dev Snippets</h3><p>常用脚本与片段合集：更快地开始，更少地重复。</p></article>
-        <article><h3>Gradient Lab</h3><p>渐变与配色实验：少而精的色彩体系，避免“彩虹乱飞”。</p></article>
-        <article><h3>Secure Notes</h3><p>端侧加密的笔记 Demo：默认安全，默认可迁移。</p></article>
+        <article>
+          <h3>SnowWorker</h3>
+          <p>这个博客用原生 HTML、CSS 和 JavaScript 写成，由 GitHub Pages 托管。</p>
+          <p>宽屏并排展示文章与收藏，窄屏按顺序排列。切换页面时，明暗主题和摘要偏好都会保留。</p>
+        </article>
+        <a class="entry" href="https://github.com/Snow2388/SnowWorker"><span>GitHub</span><b>查看源码</b></a>
       </div>
     </section>
   </main>

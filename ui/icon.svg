@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>path{stroke:#171819}@media(prefers-color-scheme:dark){path{stroke:#f8f8f8}}</style>
+<path d="M27 5H14Q8 5 5 12H18Q24 12 27 5ZM5 27H18Q24 27 27 20H14Q8 20 5 27ZM10 12l12 8" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

@@ -1,75 +1,35 @@
-# Snow（静态个人博客）
+# Snow
 
-这是一个纯静态的个人博客站点（简约渐变风格 + 轻量动效），可直接部署到 Cloudflare Pages。包含以下文件：
+[个人主页](https://snowqqqqz.top/) · [文章](https://snowqqqqz.top/posts.html) · [作品](https://snowqqqqz.top/projects.html) · [SnowWorker 案例](https://snowqqqqz.top/projects/snowworker/)
 
-- [index.html](index.html) — 站点主页
-- [styles.css](styles.css) — 样式文件
-- [script.js](script.js) — 轻量交互（主题切换/滚动渐入/移动端菜单）
-- [posts.html](posts.html) — 文章列表页（占位）
-- [projects.html](projects.html) — 项目展示页（占位）
-- [about.html](about.html) — 关于页（占位）
-- [contact.html](contact.html) — 联系页（占位）
-- [package.json](package.json) — 可选的部署脚本
+这是 Snow 的个人网站，记录游戏开发、虚幻引擎和日常。页面使用原生 HTML、CSS 和 JavaScript，托管在 GitHub Pages。Cloudflare 提供域名解析和缓存。
 
-本地预览：
+## 本地查看
 
-```bash
-npm run start
-```
+安装 Node.js 22 或更高版本和 Git，无需安装项目依赖。
 
-部署方式（两种常用方法）：
+| 命令 | 用途 |
+| --- | --- |
+| `npm run published` | 拉取 `gh-pages`，在 [4180 端口](http://127.0.0.1:4180/) 预览完整公开版。追加 `-- --offline` 可改用本机已有快照。 |
+| `npm start` | 在 [4173 端口](http://127.0.0.1:4173/) 查看五个基础页面。修改模板后刷新，修改脚本或样式后先更新资源版本。 |
+| `npm run versions` | 根据合并后的 CSS 和 JS 内容更新五个模板里的版本号。 |
+| `npm run check` | 离线检查脚本、公共布局、导航、内容插槽、旧链接、收藏、资源版本和域名。`npm run build` 执行同样的检查。 |
+| `npm run export -- ../Snow-preview` | 把基础模板和合并后的资源导出到新目录。目录已存在时停止。 |
+| `npm run shares` | 可选。联网刷新模板用的收藏元数据。仅在维护备用数据时运行，运行后核对标题。 |
 
-1) 使用 Cloudflare Pages 的 Git 集成（推荐）
+两个预览服务只监听本机，均支持 `PORT` 环境变量。`npm run published` 读取一个固定的公开 Git 提交，重新运行可刷新版本。
 
-- 将本项目推送到 GitHub/GitLab/Bitbucket
-- 在 Cloudflare Pages 仪表板中创建一个新项目并连接仓库，默认构建设置对于纯静态站点不需要修改
+## 前端结构
 
-2) 使用 Wrangler 直接发布（快速，需安装 Wrangler）
+`main` 存放页面骨架和公共界面资源。`gh-pages` 以独立的提交历史保存可直接访问的静态网站。正式站的正文、作品、搜索索引、分享信息、订阅和站点地图由发布流程生成。
 
-安装 Wrangler：
+- 首页、文章、作品、关于、联系分别使用 `index.html`、`posts.html`、`projects.html`、`about.html` 和 `contact.html`。保留 `data-slot` 插槽和原文摘要的 `#post-1` 至 `#post-4` 锚点。
+- 基础样式和脚本分别在 `styles.css`、`script.js`。合并时依次追加 `ui/reading`、`ui/profile`、`ui/discovery` 的 CSS 和 JS。文章和作品详情共用 `ui/details.mjs`。分享图和图标也在 `ui/`。
+- 导航当前项带 `aria-current`。首绘前读取主题，支持减少动态效果、键盘跳转和跨标签页同步。正式站可用 Ctrl / ⌘ + K 搜索，打开时才会加载索引。
+- 模板保留公开收藏的静态备用清单。修改这个仓库的收藏配置只影响备用数据。正式站在独立的写作后台管理，访客端无需抓取外部标题。
 
-```bash
-npm install -g wrangler
-```
+## 发布与恢复
 
-登录（浏览器交互或使用 API Token）：
+模板经过检查后，发布流程使用审核过的固定版本。直接修改 `main` 不会更新正式站。`gh-pages` 的根目录保留 `CNAME` 和 `.nojekyll`。只发布已确认的公开文件，切勿把工作目录、原稿、后台配置或凭据放进发布分支。
 
-```bash
-wrangler login
-# or
-wrangler login --api-key <API_TOKEN>
-```
-
-发布（在项目根目录运行）：
-
-```bash
-wrangler pages publish . --project-name your-pages-project
-```
-
-替换 `your-pages-project` 为你在 Cloudflare Pages 上选择的项目名。
-
-注意：如果你选择通过 Git 集成部署，Cloudflare 会自动构建并发布每次提交。
-
-## 留言板（Cloudflare Pages + D1）
-
-本项目的留言板使用 Cloudflare Pages Functions + D1 数据库实现：
-
-- 接口：`/api/guestbook`（GET 获取最新留言；POST 提交留言）
-- 页面：`contact.html`（留言表单 + 留言列表）
-
-### 1) 创建 D1 数据库并绑定
-
-在 Cloudflare 控制台中：
-
-- 进入 **Workers & Pages → D1**
-- 创建数据库（例如：`snowworker-guestbook`）
-- 进入你的 **Pages 项目 → Settings → Functions → D1 bindings**
-- 添加一个 D1 绑定：
-  - **Variable name**：`DB`
-  - **D1 database**：选择你刚创建的数据库
-
-然后把 `wrangler.toml` 里的 `database_id` 替换为你自己的（可选，但建议用于本地调试）。
-
-### 2) 部署
-
-直接推送到仓库即可。部署后打开 `contact.html`，留言会公开显示给所有访客。
+上线后检查域名、HTTPS、站内链接、旧锚点、带版本号的资源和自定义 404。需要回退时，通过发布流程以新提交恢复上一份已验证的快照。不要强制推送或合并两个分支的文件树。
